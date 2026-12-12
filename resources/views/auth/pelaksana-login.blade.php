@@ -1,23 +1,79 @@
-@extends('layouts.app')
+
+@extends('layouts.auth')
+
 @section('title', 'Login Pelaksana')
+
 @section('content')
-<div class="auth-card panel p-4">
-    <h2 class="h4 mb-1">Login Pelaksana</h2>
-    <p class="text-secondary small mb-4">Gunakan ID dan password dari Admin.</p>
-    <form method="POST" action="{{ route('pelaksana.login.submit') }}">
-        @csrf
-        <div class="mb-3">
-            <label class="form-label" for="id_pelaksana">ID Pelaksana</label>
-            <input id="id_pelaksana" name="id_pelaksana" value="{{ old('id_pelaksana') }}" placeholder="PLK-001" class="form-control @error('id_pelaksana') is-invalid @enderror" autofocus required>
-            @error('id_pelaksana')<div class="invalid-feedback">{{ $message }}</div>@enderror
+
+<h2>Login Pelaksana</h2>
+
+<p class="auth-description">
+    Silakan masuk menggunakan ID Pelaksana dan password
+    yang diberikan oleh Admin.
+</p>
+
+<form method="POST" action="{{ route('pelaksana.login.submit') }}">
+    @csrf
+
+    <div class="mb-3">
+        <label class="form-label" for="id_pelaksana">
+            ID Pelaksana
+        </label>
+
+        <div class="input-group">
+            <span class="input-group-text">
+                <i class="fas fa-id-card"></i>
+            </span>
+
+            <input
+                type="text"
+                id="id_pelaksana"
+                name="id_pelaksana"
+                value="{{ old('id_pelaksana') }}"
+                class="form-control"
+                placeholder="Contoh: PLK-001"
+                required>
         </div>
-        <div class="mb-3">
-            <label class="form-label" for="password">Password</label>
-            <input id="password" type="password" name="password" class="form-control" required>
+
+        @error('id_pelaksana')
+            <div class="text-danger small mt-1">
+                {{ $message }}
+            </div>
+        @enderror
+    </div>
+
+    <div class="mb-4">
+        <label class="form-label" for="password">
+            Password
+        </label>
+
+        <div class="input-group">
+            <span class="input-group-text">
+                <i class="fas fa-lock"></i>
+            </span>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-control"
+                placeholder="Masukkan password"
+                required>
         </div>
-        <button class="btn btn-moss w-100">Masuk</button>
-    </form>
-    <hr>
-    <div class="small"><a href="{{ route('login') }}">Saya admin</a></div>
+    </div>
+
+    <button type="submit" class="btn btn-moss w-100">
+        <i class="fas fa-sign-in-alt me-2"></i>
+        Masuk sebagai Pelaksana
+    </button>
+
+</form>
+
+<div class="auth-links mt-4">
+    Bukan Pelaksana?
+    <a href="{{ route('login') }}">
+        Login sebagai Admin
+    </a>
 </div>
+
 @endsection

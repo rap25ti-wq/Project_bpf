@@ -1,28 +1,117 @@
-@extends('layouts.app')
+
+@extends('layouts.auth')
+
 @section('title', 'Login Admin')
+
 @section('content')
-<div class="auth-card panel p-4">
-    <h2 class="h4 mb-1">Login Admin</h2>
-    <p class="text-secondary small mb-4">Masuk dengan email atau username.</p>
-    <form method="POST" action="{{ route('admin.login.submit') }}">
-        @csrf
-        <div class="mb-3">
-            <label class="form-label" for="login">Email atau username</label>
-            <input id="login" name="login" value="{{ old('login') }}" class="form-control @error('login') is-invalid @enderror" autofocus required>
-            @error('login')<div class="invalid-feedback">{{ $message }}</div>@enderror
+
+<h2>Login Administrator</h2>
+
+<p class="auth-description">
+    Silakan masuk menggunakan email atau username
+    dan password akun Admin Anda.
+</p>
+
+<form method="POST" action="{{ route('admin.login.submit') }}">
+    @csrf
+
+    <div class="mb-3">
+
+        <label class="form-label" for="login">
+            Email atau Username
+        </label>
+
+        <div class="input-group">
+            <span class="input-group-text">
+                <i class="far fa-envelope"></i>
+            </span>
+
+            <input
+                type="text"
+                id="login"
+                name="login"
+                value="{{ old('login') }}"
+                class="form-control @error('login') is-invalid @enderror"
+                placeholder="Masukkan email atau username"
+                autofocus
+                required>
         </div>
-        <div class="mb-3">
-            <label class="form-label" for="password">Password</label>
-            <input id="password" type="password" name="password" class="form-control @error('password') is-invalid @enderror" required>
-            @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
-        </div>
-        <div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="remember" id="remember"><label class="form-check-label" for="remember">Ingat saya</label></div>
-        <button class="btn btn-moss w-100">Masuk</button>
-    </form>
-    <hr>
-    <div class="small d-flex justify-content-between">
-        <a href="{{ route('admin.register') }}">Daftar akun admin</a>
-        <a href="{{ route('pelaksana.login') }}">Saya pelaksana</a>
+
+        @error('login')
+            <div class="text-danger small mt-1">
+                {{ $message }}
+            </div>
+        @enderror
+
     </div>
+
+    <div class="mb-3">
+
+        <label class="form-label" for="password">
+            Password
+        </label>
+
+        <div class="input-group">
+            <span class="input-group-text">
+                <i class="fas fa-lock"></i>
+            </span>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-control"
+                placeholder="Masukkan password"
+                required>
+        </div>
+
+        @error('password')
+            <div class="text-danger small mt-1">
+                {{ $message }}
+            </div>
+        @enderror
+
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div class="form-check">
+            <input
+                class="form-check-input"
+                type="checkbox"
+                name="remember"
+                id="remember">
+
+            <label class="form-check-label small" for="remember">
+                Ingat saya
+            </label>
+        </div>
+
+    </div>
+
+    <button type="submit" class="btn btn-moss w-100">
+        <i class="fas fa-sign-in-alt me-2"></i>
+        Masuk sebagai Admin
+    </button>
+
+</form>
+
+<div class="auth-links mt-3">
+
+    Belum memiliki akun Admin?
+    <a href="{{ route('admin.register') }}">
+        Daftar sekarang
+    </a>
+
+    <div class="auth-divider">
+        Atau
+    </div>
+
+    Bukan Administrator?
+    <a href="{{ route('pelaksana.login') }}">
+        Login sebagai Pelaksana
+    </a>
+
 </div>
+
 @endsection
