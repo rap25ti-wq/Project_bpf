@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', $schedule->judul)
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>@yield('title') | Sistem Monitoring Kebun Sawit</title>
+   <title>@yield('title') | KebunCare</title>
 
     <link rel="stylesheet" href="{{ asset('template/css/bootstrap.min.css') }}">
 

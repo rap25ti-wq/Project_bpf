@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', $schedule->exists ? 'Edit jadwal' : 'Buat jadwal')
 @section('content')
 @php($selected = old('users', $schedule->exists ? $schedule->assignments->pluck('user_id')->all() : []))

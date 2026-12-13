@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', $block->exists ? 'Edit blok' : 'Tambah blok')
 @section('content')
 <h1 class="h3 mb-3">{{ $block->exists ? 'Edit blok '.$block->kode : 'Tambah blok kebun' }}</h1>
@@ -45,7 +45,7 @@
         </div>
     </div>
     <div class="mt-4 d-flex gap-2">
-        <button class="btn btn-moss">Simpan</button>
+        <button class="btn btn-primary">Simpan</button>
         <a href="{{ route('admin.blocks.index') }}" class="btn btn-outline-secondary">Batal</a>
     </div>
 </form>

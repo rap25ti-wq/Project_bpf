@@ -432,8 +432,8 @@
             <i class="fas fa-seedling"></i>
 
             <span>
-                Sistem Monitoring<br>
-                Kebun Sawit
+                Sistem Penjadwalan<br>
+                Perawatan Kebun Sawit
             </span>
 
         </div>
@@ -448,14 +448,14 @@
             </span>
 
             <h1>
-                MONITORING &<br>
+                PENJADWALAN <br>
                 PERAWATAN<br>
                 KEBUN SAWIT
             </h1>
 
             <p>
-                Selamat datang di Sistem Monitoring dan
-                Pengelolaan Perawatan Kebun Kelapa Sawit.
+                Selamat datang di Sistem penjadwalan perawatan 
+                Kebun Kelapa Sawit.
 
                 Kelola kegiatan operasional perkebunan,
                 pantau aktivitas perawatan, dan
@@ -471,7 +471,7 @@
         <div class="auth-footer">
 
             &copy; {{ date('Y') }}
-            Sistem Monitoring Kebun Sawit.
+            Sistem penjadwalan perawatan Kebun Sawit.
 
             All rights reserved.
 

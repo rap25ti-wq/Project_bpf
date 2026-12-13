@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', $user->exists ? 'Edit pelaksana' : 'Buat akun pelaksana')
 @section('content')
 <h1 class="h3 mb-3">{{ $user->exists ? 'Edit pelaksana '.$user->id_pelaksana : 'Buat akun pelaksana' }}</h1>
@@ -35,7 +35,7 @@
         </div>
     </div>
     <div class="mt-4 d-flex gap-2">
-        <button class="btn btn-moss">Simpan</button>
+        <button class="btn btn-primary">Simpan</button>
         <a href="{{ route('admin.pelaksana.index') }}" class="btn btn-outline-secondary">Batal</a>
     </div>
 </form>
